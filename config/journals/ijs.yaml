@@ -1,0 +1,50 @@
+journal:
+  id: "ijs"
+  display_name: "International Journal of Surgery"
+  publisher: "Wolters Kluwer / Ovid"
+  article_type: "Original Research"
+  double_blind_review: true
+  citation_style: "numeric-in-order-of-appearance"
+  citation_rendering: "bracketed_numeric"
+  abstract_word_limit: 300
+  body_word_limit_excluding_references: 4000
+  highlights_required: true
+  title_page_required: true
+  figure_legends_separate: true
+  figures_separate: true
+  tables_separate: true
+  supplementary_allowed: true
+  upload_order:
+    - title_page
+    - blinded_main_manuscript
+    - highlights
+    - main_tables
+    - supplementary_tables
+    - figure_legends
+    - figures
+    - references_ris
+  expected_files:
+    title_page:
+      required: true
+      preferred_names: ["title_page.docx", "title_page.pdf"]
+    blinded_main_manuscript:
+      required: true
+      preferred_names: ["main_blinded_manuscript.docx", "main_blinded_manuscript.pdf"]
+    highlights:
+      required: true
+      preferred_names: ["highlights.docx", "highlights.pdf"]
+    main_tables:
+      required: true
+      preferred_names: ["tables_main.docx", "tables_main.pdf"]
+    supplementary_tables:
+      required: false
+      preferred_names: ["supplementary_tables.docx", "supplementary_tables.pdf"]
+    figure_legends:
+      required: true
+      preferred_names: ["figure_legends.docx", "figure_legends.pdf"]
+    figures:
+      required: true
+      preferred_names: ["figures.pdf"]
+    references_ris:
+      required: false
+      preferred_names: ["references.ris"]

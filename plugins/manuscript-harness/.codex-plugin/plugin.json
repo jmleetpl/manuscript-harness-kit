@@ -1,0 +1,40 @@
+{
+  "name": "manuscript-harness",
+  "version": "0.1.0",
+  "description": "Reusable Codex plugin for structured manuscript development, review, and submission packaging.",
+  "author": {
+    "name": "jmleetpl",
+    "email": "jmleetpl@gmail.com",
+    "url": "https://github.com/jmleetpl"
+  },
+  "homepage": "https://github.com/jmleetpl/manuscript-harness-kit",
+  "repository": "https://github.com/jmleetpl/manuscript-harness-kit",
+  "license": "MIT",
+  "keywords": [
+    "manuscript",
+    "research",
+    "submission",
+    "statistics"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Manuscript Harness",
+    "shortDescription": "Structured paper workflow for analysis, writing, and submission",
+    "longDescription": "Reusable research-manuscript workflow with staged skills, journal profiles, validation scripts, and submission packaging.",
+    "developerName": "jmleetpl",
+    "category": "Productivity",
+    "capabilities": [
+      "Write",
+      "Analyze",
+      "Review"
+    ],
+    "websiteURL": "https://github.com/jmleetpl/manuscript-harness-kit",
+    "privacyPolicyURL": "https://github.com/jmleetpl/manuscript-harness-kit/blob/main/README.md",
+    "termsOfServiceURL": "https://github.com/jmleetpl/manuscript-harness-kit/blob/main/LICENSE",
+    "defaultPrompt": [
+      "Set up a new manuscript project from a journal profile and project config.",
+      "Review my manuscript for missing validation, reference issues, and submission risks.",
+      "Prepare a journal-ready submission package with separate upload files."
+    ]
+  }
+}

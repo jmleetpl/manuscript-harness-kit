@@ -1,0 +1,35 @@
+project:
+  slug: kqips-grade2-pneumonia
+  title: "Prediction of Treatment-Requiring Postoperative Pneumonia in KQIPS"
+  topic: "Postoperative pulmonary complication risk prediction"
+  study_question: "Can KQIPS data identify patients at risk for treatment-requiring postoperative pneumonia?"
+  study_design: "Retrospective national registry-based prediction model study"
+  reporting_language: "en"
+  progress_report_language: "ko"
+  generate_korean_progress_reports: true
+
+data:
+  primary_dataset: "/absolute/path/to/Copy of data.csv"
+  dictionary: "/absolute/path/to/variable_dictionary.csv"
+  metadata: "/absolute/path/to/meta.json"
+
+analysis:
+  primary_outcome: "Clavien-Dindo grade II or higher postoperative pneumonia"
+  candidate_predictor_count: 48
+  preferred_models:
+    - logistic_regression
+    - random_forest
+    - xgboost
+    - lightgbm
+  internal_validation:
+    - chronological_split
+    - cross_validation
+    - bootstrap_optimism
+    - grouped_site_validation
+
+journal:
+  profile: "config/journals/ijs.yaml"
+  target_name: "International Journal of Surgery"
+
+paths:
+  output_root: "./projects"

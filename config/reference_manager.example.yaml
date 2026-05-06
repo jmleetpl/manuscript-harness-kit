@@ -1,0 +1,5 @@
+reference_manager:
+  provider: "zotero"
+  zotero_db_path: "/Users/<your-user>/Zotero/zotero.sqlite"
+  zotero_profiles_ini: "/Users/<your-user>/Library/Application Support/Zotero/profiles.ini"
+  default_ris_output: "./references/exported_refs.ris"
