@@ -57,23 +57,19 @@ python3 scripts/zotero_export_ris.py \
   --output references/exported_refs.ris
 ```
 
-### 1D. manuscript reference list에서 seed RIS 만들기
+### 1D. Zotero에 새 문헌 넣기: RIS를 직접 만들지 않는다
 
-원고의 reference block 기준으로 초안 RIS를 만들려면:
+**원고의 참고문헌 목록이나 에이전트가 조립한 서지로 RIS·BibTeX를 만들어 Zotero에 가져오지 않는다.** 직접 만든 파일은 서지가 원본과 달라진다. 실제로 저자 접미사(`Jr`)가 빠진 채 참고문헌 목록에 찍혀 심사에서 지적받은 사례가 있었다.
 
-```bash
-python3 scripts/reference_seed_ris.py \
-  projects/<slug>/manuscript/manuscript.md \
-  --output projects/<slug>/references/seed_refs.ris
-```
+넣는 순서:
 
-이 방식은:
+1. **식별자로 추가(우선)**: PMID·DOI 목록만 준비하고, Zotero의 "식별자로 항목 추가"(요술봉)에 붙여 Zotero가 직접 받아 오게 한다.
+2. **무인으로 넣어야 할 때**: PubMed가 내주는 `.nbib`(efetch `rettype=medline`)나 출판사·CrossRef가 내주는 RIS/BibTeX를 **가공 없이 그대로** 가져온다.
+3. 둘 다 안 되면 Zotero 등록을 건너뛰고 그 사실을 보고한다.
 
-- reference list가 이미 있을 때
-- Zotero 라이브러리에 아직 안 넣은 상태일 때
-- seed RIS를 만들어 import하고 싶은 경우
+넣은 뒤에는 접미사(Jr, III), 가운데 이니셜이 셋 이상인 저자, 단체 저자를 PubMed 인용 표기와 대조한다.
 
-유용합니다.
+`scripts/reference_seed_ris.py`는 원고 목록을 훑어보는 초안용으로만 남아 있다. 그 출력은 Zotero에 가져오지 않는다. Zotero에 이미 있는 항목을 내보내는 `zotero_export_ris.py`(1C)는 Zotero가 만든 파일이므로 해당하지 않는다.
 
 ## 2. 구현되지 않은 부분: Word live citation 자동 삽입
 
@@ -86,7 +82,7 @@ Word 문서 안에 Zotero field citation을 실제로 심는 단계는 일반적
 
 즉 현재 패키지 기준으로는:
 
-- `RIS 생성` 가능
+- Zotero 항목의 `RIS 내보내기` 가능
 - `Zotero import 준비` 가능
 - `라이브 citation 삽입용 사전준비` 가능
 - `Word field citation 자동 생성`은 별도 수동/반자동 단계
@@ -96,8 +92,8 @@ Word 문서 안에 Zotero field citation을 실제로 심는 단계는 일반적
 가장 안전한 순서는 이렇습니다.
 
 1. 원고 reference list 정리
-2. `reference_seed_ris.py` 또는 `zotero_export_ris.py`로 RIS 생성
-3. Zotero에 RIS import
+2. PMID·DOI 목록으로 Zotero에 "식별자로 항목 추가" (RIS를 직접 만들지 않는다, 1D 참고)
+3. Zotero 저장값의 저자 표기 확인
 4. Word 문서 열기
 5. Zotero Word plugin으로 citation 삽입 또는 bibliography 갱신
 

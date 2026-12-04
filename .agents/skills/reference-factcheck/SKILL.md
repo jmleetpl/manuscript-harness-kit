@@ -24,17 +24,17 @@ python3 scripts/check_reference_order.py <project-root>/manuscript/manuscript.md
 python3 scripts/check_zotero_setup.py
 python3 scripts/zotero_search.py "query"
 python3 scripts/zotero_export_ris.py --item-id 123 --output <project-root>/references/exported_refs.ris
-python3 scripts/reference_seed_ris.py <project-root>/manuscript/manuscript.md --output <project-root>/references/seed_refs.ris
 ```
 
 ## Outputs
 
 - cleaned citation map
 - corrected reference list
-- RIS or manager import set if needed
+- PMID/DOI list for Zotero "Add Item by Identifier" if needed
 - fact-check memo describing weak or unsupported statements
 
 ## Important limitation
 
-RIS generation and Zotero library search are supported here.
+Zotero library search and RIS export of existing Zotero items are supported here.
+Do not hand-build RIS or BibTeX for Zotero import: hand-built files drift from the source record (a dropped author suffix such as "Jr" has reached a submitted reference list this way). Add new items by PMID/DOI with Zotero's "Add Item by Identifier", or import the unmodified .nbib/RIS that PubMed or the publisher provides, then check suffixes and multi-initial authors against the PubMed citation.
 Word live citation field insertion is typically a separate Zotero Word-plugin step on the user's machine.

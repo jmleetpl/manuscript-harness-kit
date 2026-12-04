@@ -409,7 +409,7 @@ python3 scripts/build_submission_manifest.py projects/<slug>/project.snapshot.ya
 - 로컬 Zotero 설치 확인
 - 로컬 Zotero sqlite 검색
 - 선택 Zotero item의 RIS export
-- manuscript reference list 기반 seed RIS 생성
+- manuscript reference list 기반 seed RIS 생성 (훑어보기용 초안. Zotero에는 가져오지 않고 PMID·DOI로 추가한다)
 
 관련 파일:
 
