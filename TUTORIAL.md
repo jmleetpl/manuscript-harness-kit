@@ -340,7 +340,7 @@ This package supports:
 - checking for a local Zotero setup
 - searching a local Zotero sqlite library
 - exporting selected Zotero items to RIS
-- building a seed RIS from a manuscript reference list
+- building a draft seed RIS from a manuscript reference list (for inspection only; do not import it into Zotero, add items by PMID/DOI instead)
 
 See:
 

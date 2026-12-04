@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import sys
 import re
 from pathlib import Path
 
@@ -88,6 +89,8 @@ def to_ris(entry: dict) -> str:
 
 
 def main() -> None:
+    print("WARNING: this seed RIS is a draft for inspection only. Do not import it into Zotero; "
+          "add items by PMID/DOI instead (see ZOTERO_WORKFLOW_KO.md 1D).", file=sys.stderr)
     parser = argparse.ArgumentParser(description="Create a seed RIS from a manuscript reference list.")
     parser.add_argument("manuscript")
     parser.add_argument("--output", required=True)
